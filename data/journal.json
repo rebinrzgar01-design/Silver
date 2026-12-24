@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "lastSpot": 42.6,
-  "lastChecked": "2026-12-24 20:23 (سلێمانی)",
+  "lastSpot": 42.42,
+  "lastChecked": "2026-12-24 20:59 (سلێمانی)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "dailySignals": [
@@ -22,7 +22,7 @@
   "weeklySignals": [],
   "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798133010400,
+    "fetchedAt": 1798135183620,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -59,8 +59,8 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 20:23",
-    "basis": -0.18,
+    "updatedAt": "2026-12-24 20:59",
+    "basis": -0.23,
     "newsBlocked": false,
     "daily": {
       "zones": [
@@ -69,7 +69,7 @@
           "low": 42.57,
           "high": 42.75,
           "label": "بەرگریی 1H",
-          "role": "SUPPORT"
+          "role": "RESISTANCE"
         },
         {
           "price": 42.22,
@@ -94,24 +94,24 @@
         }
       ],
       "confirmation": {
-        "verdict": "WAIT_CONFIRM",
-        "verdictKu": "لە نزیک/ناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
-        "inZone": true
+        "verdict": "WAIT",
+        "verdictKu": "چاوەڕێی گەیشتن بە زۆن بە",
+        "inZone": false
       },
       "candles": {
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
-        "rsi15": 62,
-        "atr1h": 0.3,
+        "rsi15": 52,
+        "atr1h": 0.28,
         "c15m": {
-          "nameKu": "کاندڵی بێلایان",
-          "simpleKu": "لەم کاندڵەدا هێزی کڕیار و فرۆشیار یەکسانە — باشترە چاوەڕێی کۆنفێرمەیشن بیت.",
+          "nameKu": "شکاندنی بەهێزی خوارەوە (Breakdown)",
+          "simpleKu": "فرۆشیاران دوو بنکەی پێشوویان بە هێز شکاندووە — هێزی شکان بەرەو خوارەوە زاڵە.",
           "bull": false,
-          "bear": false
+          "bear": true
         },
         "c1h": {
-          "nameKu": "پشتڕاستکردنەوەی سوور",
-          "simpleKu": "کاندڵی سوور نزمتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ خوارەوە.",
+          "nameKu": "شکاندنی بەهێزی خوارەوە (Breakdown)",
+          "simpleKu": "فرۆشیاران دوو بنکەی پێشوویان بە هێز شکاندووە — هێزی شکان بەرەو خوارەوە زاڵە.",
           "bull": false,
           "bear": true
         }
@@ -156,8 +156,8 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi1d": 40,
-        "rsi4h": 66,
+        "rsi1d": 39,
+        "rsi4h": 64,
         "atr1d": 1.45,
         "c4h": {
           "nameKu": "کاندڵی بێلایان",
