@@ -306,8 +306,10 @@ function isHighImpactNewsNow(events, nowMs = Date.now()) {
 
 // ---------- ZONE + CONFIRMATION VERDICT (NO BLIND SIGNALS!) ----------
 
-function evaluateZoneConfirmation(spot, zones, patFast, patSlow, trendCode) {
-  const activeZone = (zones || []).find(z => spot >= z.low && spot <= z.high) || null;
+function evaluateZoneConfirmation(spot, zones, patFast, patSlow, trendCode, opts = {}) {
+  const proximity = opts.proximity || 0;
+  const requireSlow = opts.requireSlow !== false; // Weekly stays strict (true); Daily uses softer 15m (false)
+  const activeZone = (zones || []).find(z => spot >= (z.low - proximity) && spot <= (z.high + proximity)) || null;
   if (!activeZone) {
     return {
       inZone: false,
@@ -320,26 +322,28 @@ function evaluateZoneConfirmation(spot, zones, patFast, patSlow, trendCode) {
   }
   const isRes = activeZone.role === "RESISTANCE";
   const isSup = activeZone.role === "SUPPORT";
+  const slowBullOk = !requireSlow || patSlow.bullish;
+  const slowBearOk = !requireSlow || patSlow.bearish;
 
-  // Rejection (Reversal) vs Breakout/Breakdown inside the zone!
+  // Rejection (Reversal) vs Breakout/Breakdown inside/near the zone!
   if (isSup) {
-    if (patFast.bullish && patSlow.bullish && trendCode !== "BEARISH") {
-      return { inZone: true, activeZone, verdict: "REJECTION_BUY", verdictKu: "هێزی گەڕانەوە بۆ سەرەوە زیاترە (کۆنفێرمەیشنی کڕین ✓)", side: "BUY", pct: 85 };
+    if (patFast.bullish && slowBullOk && trendCode !== "BEARISH") {
+      return { inZone: true, activeZone, verdict: "REJECTION_BUY", verdictKu: "هێزی گەڕانەوە بۆ سەرەوە زیاترە (کۆنفێرمەیشنی کڕین ✓)", side: "BUY", pct: requireSlow ? 85 : 78 };
     }
-    if (patFast.breakdownDown && patSlow.bearish) {
-      return { inZone: true, activeZone, verdict: "BREAKDOWN_SELL", verdictKu: "هێزی شکان بەرەو خوارەوە زیاترە (کۆنفێرمەیشنی فرۆشتن ✓)", side: "SELL", pct: 82 };
+    if (patFast.breakdownDown && slowBearOk) {
+      return { inZone: true, activeZone, verdict: "BREAKDOWN_SELL", verdictKu: "هێزی شکان بەرەو خوارەوە زیاترە (کۆنفێرمەیشنی فرۆشتن ✓)", side: "SELL", pct: requireSlow ? 82 : 76 };
     }
-    return { inZone: true, activeZone, verdict: "WAIT_CONFIRM", verdictKu: "لەناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە", side: null, pct: 0 };
+    return { inZone: true, activeZone, verdict: "WAIT_CONFIRM", verdictKu: "لە نزیک/ناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە", side: null, pct: 0 };
   }
 
   if (isRes) {
-    if (patFast.bearish && patSlow.bearish && trendCode !== "BULLISH") {
-      return { inZone: true, activeZone, verdict: "REJECTION_SELL", verdictKu: "هێزی گەڕانەوە بۆ خوارەوە زیاترە (کۆنفێرمەیشنی فرۆشتن ✓)", side: "SELL", pct: 85 };
+    if (patFast.bearish && slowBearOk && trendCode !== "BULLISH") {
+      return { inZone: true, activeZone, verdict: "REJECTION_SELL", verdictKu: "هێزی گەڕانەوە بۆ خوارەوە زیاترە (کۆنفێرمەیشنی فرۆشتن ✓)", side: "SELL", pct: requireSlow ? 85 : 78 };
     }
-    if (patFast.breakoutUp && patSlow.bullish) {
-      return { inZone: true, activeZone, verdict: "BREAKOUT_BUY", verdictKu: "هێزی شکان بەرەو سەرەوە زیاترە (کۆنفێرمەیشنی کڕین ✓)", side: "BUY", pct: 82 };
+    if (patFast.breakoutUp && slowBullOk) {
+      return { inZone: true, activeZone, verdict: "BREAKOUT_BUY", verdictKu: "هێزی شکان بەرەو سەرەوە زیاترە (کۆنفێرمەیشنی کڕین ✓)", side: "BUY", pct: requireSlow ? 82 : 76 };
     }
-    return { inZone: true, activeZone, verdict: "WAIT_CONFIRM", verdictKu: "لەناو زۆنی بەرگریدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە", side: null, pct: 0 };
+    return { inZone: true, activeZone, verdict: "WAIT_CONFIRM", verdictKu: "لە نزیک/ناو زۆنی بەرگریدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە", side: null, pct: 0 };
   }
 
   return { inZone: true, activeZone, verdict: "WAIT_CONFIRM", verdictKu: "چاوەڕێی کۆنفێرمەیشنی کاندڵ بە", side: null, pct: 0 };
@@ -501,8 +505,10 @@ export async function runMonitorCycle() {
   const pat4h = inspectCandle(candles4h);
   const pat1d = inspectCandle(candles1d);
 
-  const dailyConf = evaluateZoneConfirmation(spot, dailyZones, pat15, pat1h, trend4h);
-  const weeklyConf = evaluateZoneConfirmation(spot, weeklyZones, pat4h, pat1d, trend1d);
+  // Daily: softer 15m confirmation + ±$0.08/oz zone proximity (1H still used for invalidation!)
+  const dailyConf = evaluateZoneConfirmation(spot, dailyZones, pat15, pat1h, trend4h, { proximity: 0.08, requireSlow: false });
+  // Weekly: stays strict (4H + 1D confirmation inside exact zone)
+  const weeklyConf = evaluateZoneConfirmation(spot, weeklyZones, pat4h, pat1d, trend1d, { proximity: 0, requireSlow: true });
   const newsBlocked = isHighImpactNewsNow(usdEvents);
 
   const nowMs = Date.now();
