@@ -26,6 +26,13 @@ function getBaghdadTimeStr() { return getBaghdadNow().toISOString().slice(11, 16
 function getBaghdadHour() { return getBaghdadNow().getUTCHours(); }
 function getBaghdadMinute() { return getBaghdadNow().getUTCMinutes(); }
 function getBaghdadDayOfWeek() { return getBaghdadNow().getUTCDay(); }
+function getBaghdadWeekKey() {
+  const d = getBaghdadNow();
+  const jan1 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const days = Math.floor((d - jan1) / 86400000);
+  const wk = Math.ceil((days + jan1.getUTCDay() + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(wk).padStart(2, "0")}`;
+}
 function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
@@ -474,27 +481,50 @@ export async function runMonitorCycle() {
     price: +center.toFixed(2), low: +(center - half).toFixed(2), high: +(center + half).toFixed(2), label, role
   });
 
-  const dailyZones = pickTop4Zones([
-    ...computeDailyPivots(candles1d).map(x => toZone(x.price, dailyHalf, x.label, x.price >= spot ? "RESISTANCE" : "SUPPORT")),
-    ...findSwingLevels(candles1h, 2, 6).map(x => toZone(x.price, dailyHalf, x.role === "SUPPORT" ? "پاڵپشتیی 1H" : "بەرگریی 1H", x.role))
-  ], dailyHalf, spot);
+  // LOCKED zones: Daily locks once per day; Weekly locks once per week (no moving goalposts!)
+  if (!state.lockedZones) state.lockedZones = { dailyDate: "", daily: [], weeklyKey: "", weekly: [] };
+  const weekKey = getBaghdadWeekKey();
 
-  let weeklyZones = [];
+  if (state.lockedZones.dailyDate !== today || !Array.isArray(state.lockedZones.daily) || state.lockedZones.daily.length === 0) {
+    state.lockedZones.daily = pickTop4Zones([
+      ...computeDailyPivots(candles1d).map(x => toZone(x.price, dailyHalf, x.label, x.price >= spot ? "RESISTANCE" : "SUPPORT")),
+      ...findSwingLevels(candles1h, 2, 6).map(x => toZone(x.price, dailyHalf, x.role === "SUPPORT" ? "پاڵپشتیی 1H" : "بەرگریی 1H", x.role))
+    ], dailyHalf, spot);
+    state.lockedZones.dailyDate = today;
+  }
+
   let ema20_1d = spot, ema50_1d = spot;
   if (candles1d && candles1d.length >= 10) {
     ema20_1d = calcEMA(candles1d.map(x => x.c), 20) || spot;
     ema50_1d = calcEMA(candles1d.map(x => x.c), Math.min(50, candles1d.length)) || ema20_1d;
-    const prevWk = candles1d.slice(-6, -1);
-    const pwh = Math.max(...prevWk.map(c => c.h));
-    const pwl = Math.min(...prevWk.map(c => c.l));
-    weeklyZones = pickTop4Zones([
-      toZone(pwh, weeklyHalf, "PWH (لووتکەی هەفتەی پێشوو)", "RESISTANCE"),
-      toZone(pwl, weeklyHalf, "PWL (بنکەی هەفتەی پێشوو)", "SUPPORT"),
-      toZone(ema20_1d, weeklyHalf, "1D EMA20", ema20_1d >= spot ? "RESISTANCE" : "SUPPORT"),
-      toZone(ema50_1d, weeklyHalf, "1D EMA50", ema50_1d >= spot ? "RESISTANCE" : "SUPPORT"),
-      ...findSwingLevels(candles1d, 2, 4).map(x => toZone(x.price, weeklyHalf, x.role === "SUPPORT" ? "پاڵپشتیی 1D" : "بەرگریی 1D", x.role))
-    ], weeklyHalf, spot);
+    if (state.lockedZones.weeklyKey !== weekKey || !Array.isArray(state.lockedZones.weekly) || state.lockedZones.weekly.length === 0) {
+      const prevWk = candles1d.slice(-6, -1);
+      const pwh = Math.max(...prevWk.map(c => c.h));
+      const pwl = Math.min(...prevWk.map(c => c.l));
+      state.lockedZones.weekly = pickTop4Zones([
+        toZone(pwh, weeklyHalf, "PWH (لووتکەی هەفتەی پێشوو)", "RESISTANCE"),
+        toZone(pwl, weeklyHalf, "PWL (بنکەی هەفتەی پێشوو)", "SUPPORT"),
+        toZone(ema20_1d, weeklyHalf, "1D EMA20", ema20_1d >= spot ? "RESISTANCE" : "SUPPORT"),
+        toZone(ema50_1d, weeklyHalf, "1D EMA50", ema50_1d >= spot ? "RESISTANCE" : "SUPPORT"),
+        ...findSwingLevels(candles1d, 2, 4).map(x => toZone(x.price, weeklyHalf, x.role === "SUPPORT" ? "پاڵپشتیی 1D" : "بەرگریی 1D", x.role))
+      ], weeklyHalf, spot);
+      state.lockedZones.weeklyKey = weekKey;
+    }
   }
+
+  // Flip ONLY the role (SUPPORT <-> RESISTANCE) if a closed candle clearly breaks the locked zone; boundaries stay fixed!
+  const dailyZones = (state.lockedZones.daily || []).map(z => {
+    let role = z.role;
+    if (z.role === "SUPPORT" && last1hClose < z.low - 0.05) role = "RESISTANCE";
+    else if (z.role === "RESISTANCE" && last1hClose > z.high + 0.05) role = "SUPPORT";
+    return { ...z, role };
+  });
+  const weeklyZones = (state.lockedZones.weekly || []).map(z => {
+    let role = z.role;
+    if (z.role === "SUPPORT" && last4hClose < z.low - 0.10) role = "RESISTANCE";
+    else if (z.role === "RESISTANCE" && last4hClose > z.high + 0.10) role = "SUPPORT";
+    return { ...z, role };
+  });
 
   const ema20_4h = candles4h.length >= 10 ? (calcEMA(candles4h.map(x => x.c), 20) || calcEMA(candles4h.map(x => x.c), 10) || spot) : spot;
   const trend4h = spot > ema20_4h ? "BULLISH" : "BEARISH";
