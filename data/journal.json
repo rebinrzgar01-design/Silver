@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-24",
+  "lastSpot": 42.67,
+  "lastChecked": "2026-12-24 12:01 (سلێمانی)",
+  "lastReportDate": "",
+  "lastWeeklyReportDate": "",
+  "dailySignals": [],
+  "weeklySignals": [],
+  "prevArchive": [],
+  "newsCache": {
+    "fetchedAt": 1798102902470,
+    "events": [
+      {
+        "title": "CB Consumer Confidence",
+        "impact": "Medium",
+        "forecast": "101.6",
+        "previous": "103.3",
+        "actual": "-",
+        "ts": 1797951600000
+      },
+      {
+        "title": "Core PCE Price Index m/m",
+        "impact": "High",
+        "forecast": "0.2%",
+        "previous": "0.3%",
+        "actual": "-",
+        "ts": 1798032600000
+      },
+      {
+        "title": "Final GDP q/q",
+        "impact": "High",
+        "forecast": "4.3%",
+        "previous": "4.3%",
+        "actual": "-",
+        "ts": 1798032600000
+      },
+      {
+        "title": "Final GDP Price Index q/q",
+        "impact": "Medium",
+        "forecast": "1.9%",
+        "previous": "1.9%",
+        "actual": "-",
+        "ts": 1798032600000
+      }
+    ]
+  },
+  "marketData": {
+    "updatedAt": "2026-12-24 12:01",
+    "basis": 0.2,
+    "newsBlocked": false,
+    "daily": {
+      "zones": [
+        {
+          "price": 42.6,
+          "low": 42.51,
+          "high": 42.69,
+          "label": "بەرگریی 1H",
+          "role": "SUPPORT"
+        },
+        {
+          "price": 42.17,
+          "low": 42.08,
+          "high": 42.26,
+          "label": "بەرگریی 1H",
+          "role": "SUPPORT"
+        },
+        {
+          "price": 41.87,
+          "low": 41.77,
+          "high": 41.96,
+          "label": "بەرگریی 1H (+1 بەهێزتر)",
+          "role": "SUPPORT"
+        },
+        {
+          "price": 41.09,
+          "low": 41,
+          "high": 41.18,
+          "label": "پاڵپشتیی 1H (+2 بەهێزتر)",
+          "role": "SUPPORT"
+        }
+      ],
+      "confirmation": {
+        "verdict": "WAIT_CONFIRM",
+        "verdictKu": "لەناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
+        "inZone": true
+      },
+      "candles": {
+        "trendKu": "بەرەو سەرەوە ↗",
+        "trendCode": "BULLISH",
+        "rsi15": 74,
+        "atr1h": 0.36,
+        "c15m": {
+          "nameKu": "کاندڵی سووری بەهێز",
+          "simpleKu": "فشاری بەهێزی فرۆشیاران لەم کاندڵەدا دیارە.",
+          "bull": false,
+          "bear": true
+        },
+        "c1h": {
+          "nameKu": "پشتڕاستکردنەوەی سوور",
+          "simpleKu": "کاندڵی سوور نزمتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ خوارەوە.",
+          "bull": false,
+          "bear": true
+        }
+      }
+    },
+    "weekly": {
+      "zones": [
+        {
+          "price": 46.05,
+          "low": 45.8,
+          "high": 46.31,
+          "label": "بەرگریی 1D (+1 بەهێزتر)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 43.18,
+          "low": 42.92,
+          "high": 43.44,
+          "label": "PWH (لووتکەی هەفتەی پێشوو) (+2 بەهێزتر)",
+          "role": "RESISTANCE"
+        },
+        {
+          "price": 41.2,
+          "low": 40.94,
+          "high": 41.46,
+          "label": "پاڵپشتیی 1D",
+          "role": "SUPPORT"
+        },
+        {
+          "price": 40.58,
+          "low": 40.32,
+          "high": 40.84,
+          "label": "PWL (بنکەی هەفتەی پێشوو)",
+          "role": "SUPPORT"
+        }
+      ],
+      "confirmation": {
+        "verdict": "WAIT",
+        "verdictKu": "چاوەڕێی گەیشتن بە زۆن بە",
+        "inZone": false
+      },
+      "candles": {
+        "trendKu": "بەرەو خوارەوە ↘",
+        "trendCode": "BEARISH",
+        "rsi1d": 40,
+        "rsi4h": 50,
+        "atr1d": 1.45,
+        "c4h": {
+          "nameKu": "پشتڕاستکردنەوەی سەوز",
+          "simpleKu": "کاندڵی سەوز بەرزتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ سەرەوە.",
+          "bull": true,
+          "bear": false
+        },
+        "c1d": {
+          "nameKu": "پشتڕاستکردنەوەی سەوز",
+          "simpleKu": "کاندڵی سەوز بەرزتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ سەرەوە.",
+          "bull": true,
+          "bear": false
+        }
+      }
+    },
+    "news": []
+  }
+}
