@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "lastSpot": 42.55,
-  "lastChecked": "2026-12-24 19:00 (سلێمانی)",
+  "lastSpot": 42.65,
+  "lastChecked": "2026-12-24 19:41 (سلێمانی)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "dailySignals": [
@@ -22,7 +22,7 @@
   "weeklySignals": [],
   "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798128007086,
+    "fetchedAt": 1798130494807,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -59,8 +59,8 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 19:00",
-    "basis": -0.23,
+    "updatedAt": "2026-12-24 19:41",
+    "basis": -0.215,
     "newsBlocked": false,
     "daily": {
       "zones": [
@@ -102,16 +102,16 @@
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
         "rsi15": 70,
-        "atr1h": 0.32,
+        "atr1h": 0.29,
         "c15m": {
-          "nameKu": "کاندڵی سووری بەهێز",
-          "simpleKu": "فشاری بەهێزی فرۆشیاران لەم کاندڵەدا دیارە.",
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "لەم کاندڵەدا هێزی کڕیار و فرۆشیار یەکسانە — باشترە چاوەڕێی کۆنفێرمەیشن بیت.",
           "bull": false,
-          "bear": true
+          "bear": false
         },
         "c1h": {
-          "nameKu": "کاندڵی سووری بەهێز",
-          "simpleKu": "فشاری بەهێزی فرۆشیاران لەم کاندڵەدا دیارە.",
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "لەم کاندڵەدا هێزی کڕیار و فرۆشیار یەکسانە — باشترە چاوەڕێی کۆنفێرمەیشن بیت.",
           "bull": false,
           "bear": false
         }
@@ -157,12 +157,12 @@
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
         "rsi1d": 40,
-        "rsi4h": 59,
+        "rsi4h": 67,
         "atr1d": 1.45,
         "c4h": {
-          "nameKu": "پشتڕاستکردنەوەی سەوز",
-          "simpleKu": "کاندڵی سەوز بەرزتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ سەرەوە.",
-          "bull": true,
+          "nameKu": "کاندڵی بێلایان",
+          "simpleKu": "لەم کاندڵەدا هێزی کڕیار و فرۆشیار یەکسانە — باشترە چاوەڕێی کۆنفێرمەیشن بیت.",
+          "bull": false,
           "bear": false
         },
         "c1d": {
