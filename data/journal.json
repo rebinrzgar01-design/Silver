@@ -1,14 +1,14 @@
 {
   "date": "2026-12-24",
-  "lastSpot": 42.72,
-  "lastChecked": "2026-12-24 16:43 (سلێمانی)",
+  "lastSpot": 42.51,
+  "lastChecked": "2026-12-24 17:28 (سلێمانی)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "dailySignals": [],
   "weeklySignals": [],
   "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798119823126,
+    "fetchedAt": 1798122532027,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -45,8 +45,8 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 16:43",
-    "basis": 0.25,
+    "updatedAt": "2026-12-24 17:28",
+    "basis": 0.04,
     "newsBlocked": false,
     "daily": {
       "zones": [
@@ -55,7 +55,7 @@
           "low": 42.57,
           "high": 42.75,
           "label": "بەرگریی 1H",
-          "role": "SUPPORT"
+          "role": "RESISTANCE"
         },
         {
           "price": 42.22,
@@ -81,7 +81,7 @@
       ],
       "confirmation": {
         "verdict": "WAIT_CONFIRM",
-        "verdictKu": "لە نزیک/ناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
+        "verdictKu": "لە نزیک/ناو زۆنی بەرگریدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
         "inZone": true
       },
       "candles": {
@@ -142,7 +142,7 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi1d": 41,
+        "rsi1d": 39,
         "rsi4h": 50,
         "atr1d": 1.45,
         "c4h": {
