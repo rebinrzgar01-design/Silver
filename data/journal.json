@@ -1,28 +1,34 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "lastSpot": 42.62,
-  "lastChecked": "2026-12-24 23:34 (سلێمانی)",
+  "lastChecked": "2026-12-25 00:13 (سلێمانی)",
   "lastReportDate": "2026-12-24",
   "lastWeeklyReportDate": "",
-  "dailySignals": [
+  "dailySignals": [],
+  "weeklySignals": [],
+  "prevArchive": [
     {
-      "id": 1798125409797,
-      "time": "18:16",
-      "side": "BUY",
-      "pct": 78,
-      "entry": 42.82,
-      "target": 43.19,
-      "stopPrice": 42.24,
-      "profitLabel": "+$12/kg",
-      "status": "PENDING",
-      "hitTime": null,
-      "telegramMessageId": null
+      "date": "2026-12-24",
+      "dailySignals": [
+        {
+          "id": 1798125409797,
+          "time": "18:16",
+          "side": "BUY",
+          "pct": 78,
+          "entry": 42.82,
+          "target": 43.19,
+          "stopPrice": 42.24,
+          "profitLabel": "+$12/kg",
+          "status": "PENDING",
+          "hitTime": null,
+          "telegramMessageId": null
+        }
+      ],
+      "weeklySignals": []
     }
   ],
-  "weeklySignals": [],
-  "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798144458391,
+    "fetchedAt": 1798146791732,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -59,44 +65,44 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 23:34",
+    "updatedAt": "2026-12-25 00:13",
     "basis": -0.12,
     "newsBlocked": false,
     "daily": {
       "zones": [
         {
-          "price": 42.66,
-          "low": 42.57,
-          "high": 42.75,
+          "price": 42.93,
+          "low": 42.85,
+          "high": 43.01,
           "label": "بەرگریی 1H",
           "role": "RESISTANCE"
         },
         {
-          "price": 42.22,
-          "low": 42.13,
-          "high": 42.31,
+          "price": 42.27,
+          "low": 42.19,
+          "high": 42.35,
           "label": "بەرگریی 1H",
           "role": "SUPPORT"
         },
         {
-          "price": 41.92,
-          "low": 41.83,
-          "high": 42.01,
-          "label": "بەرگریی 1H (+1 بەهێزتر)",
+          "price": 41.78,
+          "low": 41.7,
+          "high": 41.86,
+          "label": "پاڵپشتیی 1H (+1 بەهێزتر)",
           "role": "SUPPORT"
         },
         {
-          "price": 41.23,
-          "low": 41.14,
-          "high": 41.33,
-          "label": "پاڵپشتیی 1H (+1 بەهێزتر)",
+          "price": 41.56,
+          "low": 41.48,
+          "high": 41.64,
+          "label": "R1 (بەرگریی دوێنێ) (+1 بەهێزتر)",
           "role": "SUPPORT"
         }
       ],
       "confirmation": {
-        "verdict": "WAIT_CONFIRM",
-        "verdictKu": "لە نزیک/ناو زۆنی بەرگریدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
-        "inZone": true
+        "verdict": "WAIT",
+        "verdictKu": "چاوەڕێی گەیشتن بە زۆن بە",
+        "inZone": false
       },
       "candles": {
         "trendKu": "بەرەو سەرەوە ↗",
@@ -176,34 +182,34 @@
     "news": []
   },
   "lockedZones": {
-    "dailyDate": "2026-12-24",
+    "dailyDate": "2026-12-25",
     "daily": [
       {
-        "price": 42.66,
-        "low": 42.57,
-        "high": 42.75,
+        "price": 42.93,
+        "low": 42.85,
+        "high": 43.01,
+        "label": "بەرگریی 1H",
+        "role": "RESISTANCE"
+      },
+      {
+        "price": 42.27,
+        "low": 42.19,
+        "high": 42.35,
         "label": "بەرگریی 1H",
         "role": "SUPPORT"
       },
       {
-        "price": 42.22,
-        "low": 42.13,
-        "high": 42.31,
-        "label": "بەرگریی 1H",
-        "role": "SUPPORT"
-      },
-      {
-        "price": 41.92,
-        "low": 41.83,
-        "high": 42.01,
-        "label": "بەرگریی 1H (+1 بەهێزتر)",
-        "role": "SUPPORT"
-      },
-      {
-        "price": 41.23,
-        "low": 41.14,
-        "high": 41.33,
+        "price": 41.78,
+        "low": 41.7,
+        "high": 41.86,
         "label": "پاڵپشتیی 1H (+1 بەهێزتر)",
+        "role": "SUPPORT"
+      },
+      {
+        "price": 41.56,
+        "low": 41.48,
+        "high": 41.64,
+        "label": "R1 (بەرگریی دوێنێ) (+1 بەهێزتر)",
         "role": "SUPPORT"
       }
     ],
