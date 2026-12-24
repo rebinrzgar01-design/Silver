@@ -1,14 +1,28 @@
 {
   "date": "2026-12-24",
-  "lastSpot": 42.51,
-  "lastChecked": "2026-12-24 17:28 (سلێمانی)",
+  "lastSpot": 42.82,
+  "lastChecked": "2026-12-24 18:16 (سلێمانی)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
-  "dailySignals": [],
+  "dailySignals": [
+    {
+      "id": 1798125409797,
+      "time": "18:16",
+      "side": "BUY",
+      "pct": 78,
+      "entry": 42.82,
+      "target": 43.19,
+      "stopPrice": 42.24,
+      "profitLabel": "+$12/kg",
+      "status": "PENDING",
+      "hitTime": null,
+      "telegramMessageId": null
+    }
+  ],
   "weeklySignals": [],
   "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798122532027,
+    "fetchedAt": 1798125409597,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -45,8 +59,8 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 17:28",
-    "basis": 0.04,
+    "updatedAt": "2026-12-24 18:16",
+    "basis": -0.13,
     "newsBlocked": false,
     "daily": {
       "zones": [
@@ -55,7 +69,7 @@
           "low": 42.57,
           "high": 42.75,
           "label": "بەرگریی 1H",
-          "role": "RESISTANCE"
+          "role": "SUPPORT"
         },
         {
           "price": 42.22,
@@ -80,26 +94,26 @@
         }
       ],
       "confirmation": {
-        "verdict": "WAIT_CONFIRM",
-        "verdictKu": "لە نزیک/ناو زۆنی بەرگریدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
+        "verdict": "REJECTION_BUY",
+        "verdictKu": "هێزی گەڕانەوە بۆ سەرەوە زیاترە (کۆنفێرمەیشنی کڕین ✓)",
         "inZone": true
       },
       "candles": {
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
-        "rsi15": 74,
-        "atr1h": 0.36,
+        "rsi15": 76,
+        "atr1h": 0.32,
         "c15m": {
-          "nameKu": "کاندڵی سووری بەهێز",
-          "simpleKu": "فشاری بەهێزی فرۆشیاران لەم کاندڵەدا دیارە.",
-          "bull": false,
-          "bear": true
+          "nameKu": "شکاندنی بەهێزی سەرەوە (Breakout)",
+          "simpleKu": "کڕیاران دوو لووتکەی پێشوویان بە هێز شکاندووە — هێزی شکان بەرەو سەرەوە زاڵە.",
+          "bull": true,
+          "bear": false
         },
         "c1h": {
-          "nameKu": "پشتڕاستکردنەوەی سوور",
-          "simpleKu": "کاندڵی سوور نزمتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ خوارەوە.",
-          "bull": false,
-          "bear": true
+          "nameKu": "شکاندنی بەهێزی سەرەوە (Breakout)",
+          "simpleKu": "کڕیاران دوو لووتکەی پێشوویان بە هێز شکاندووە — هێزی شکان بەرەو سەرەوە زاڵە.",
+          "bull": true,
+          "bear": false
         }
       }
     },
@@ -142,8 +156,8 @@
       "candles": {
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
-        "rsi1d": 39,
-        "rsi4h": 50,
+        "rsi1d": 41,
+        "rsi4h": 61,
         "atr1d": 1.45,
         "c4h": {
           "nameKu": "پشتڕاستکردنەوەی سەوز",
