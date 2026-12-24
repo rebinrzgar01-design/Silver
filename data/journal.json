@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "lastSpot": 42.46,
-  "lastChecked": "2026-12-24 15:47 (سلێمانی)",
+  "lastSpot": 42.42,
+  "lastChecked": "2026-12-24 15:54 (سلێمانی)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "dailySignals": [],
@@ -45,43 +45,43 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 15:47",
-    "basis": -0.01,
+    "updatedAt": "2026-12-24 15:54",
+    "basis": -0.05,
     "newsBlocked": false,
     "daily": {
       "zones": [
         {
-          "price": 42.4,
-          "low": 42.31,
-          "high": 42.49,
+          "price": 42.35,
+          "low": 42.26,
+          "high": 42.44,
           "label": "بەرگریی 1H",
           "role": "SUPPORT"
         },
         {
-          "price": 41.96,
-          "low": 41.87,
-          "high": 42.05,
+          "price": 41.92,
+          "low": 41.83,
+          "high": 42.01,
           "label": "بەرگریی 1H",
           "role": "SUPPORT"
         },
         {
-          "price": 41.62,
-          "low": 41.53,
-          "high": 41.71,
+          "price": 41.57,
+          "low": 41.48,
+          "high": 41.66,
           "label": "R1 (بەرگریی دوێنێ) (+2 بەهێزتر)",
           "role": "SUPPORT"
         },
         {
-          "price": 40.88,
-          "low": 40.79,
-          "high": 40.97,
-          "label": "پاڵپشتیی 1H (+2 بەهێزتر)",
+          "price": 40.83,
+          "low": 40.74,
+          "high": 40.92,
+          "label": "S1 (پاڵپشتیی دوێنێ) (+2 بەهێزتر)",
           "role": "SUPPORT"
         }
       ],
       "confirmation": {
         "verdict": "WAIT_CONFIRM",
-        "verdictKu": "لەناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
+        "verdictKu": "لە نزیک/ناو زۆنی پاڵپشتیدایە — چاوەڕێی کۆنفێرمەیشنی کاندڵ بە",
         "inZone": true
       },
       "candles": {
@@ -106,30 +106,30 @@
     "weekly": {
       "zones": [
         {
-          "price": 46.09,
-          "low": 45.83,
-          "high": 46.35,
+          "price": 46.01,
+          "low": 45.75,
+          "high": 46.27,
           "label": "بەرگریی 1D (+1 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 43.2,
-          "low": 42.94,
-          "high": 43.46,
+          "price": 43.13,
+          "low": 42.87,
+          "high": 43.39,
           "label": "PWH (لووتکەی هەفتەی پێشوو) (+2 بەهێزتر)",
           "role": "RESISTANCE"
         },
         {
-          "price": 41.23,
-          "low": 40.97,
-          "high": 41.49,
+          "price": 41.16,
+          "low": 40.9,
+          "high": 41.42,
           "label": "پاڵپشتیی 1D",
           "role": "SUPPORT"
         },
         {
-          "price": 40.61,
-          "low": 40.35,
-          "high": 40.87,
+          "price": 40.53,
+          "low": 40.27,
+          "high": 40.79,
           "label": "PWL (بنکەی هەفتەی پێشوو)",
           "role": "SUPPORT"
         }
