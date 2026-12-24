@@ -1,7 +1,7 @@
 {
   "date": "2026-12-24",
-  "lastSpot": 42.65,
-  "lastChecked": "2026-12-24 19:41 (سلێمانی)",
+  "lastSpot": 42.6,
+  "lastChecked": "2026-12-24 20:23 (سلێمانی)",
   "lastReportDate": "",
   "lastWeeklyReportDate": "",
   "dailySignals": [
@@ -22,7 +22,7 @@
   "weeklySignals": [],
   "prevArchive": [],
   "newsCache": {
-    "fetchedAt": 1798130494807,
+    "fetchedAt": 1798133010400,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -59,8 +59,8 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-24 19:41",
-    "basis": -0.215,
+    "updatedAt": "2026-12-24 20:23",
+    "basis": -0.18,
     "newsBlocked": false,
     "daily": {
       "zones": [
@@ -101,8 +101,8 @@
       "candles": {
         "trendKu": "بەرەو سەرەوە ↗",
         "trendCode": "BULLISH",
-        "rsi15": 70,
-        "atr1h": 0.29,
+        "rsi15": 62,
+        "atr1h": 0.3,
         "c15m": {
           "nameKu": "کاندڵی بێلایان",
           "simpleKu": "لەم کاندڵەدا هێزی کڕیار و فرۆشیار یەکسانە — باشترە چاوەڕێی کۆنفێرمەیشن بیت.",
@@ -110,10 +110,10 @@
           "bear": false
         },
         "c1h": {
-          "nameKu": "کاندڵی بێلایان",
-          "simpleKu": "لەم کاندڵەدا هێزی کڕیار و فرۆشیار یەکسانە — باشترە چاوەڕێی کۆنفێرمەیشن بیت.",
+          "nameKu": "پشتڕاستکردنەوەی سوور",
+          "simpleKu": "کاندڵی سوور نزمتر لە پێشوو داخراوە — نیشانەی ئەرێنی بۆ خوارەوە.",
           "bull": false,
-          "bear": false
+          "bear": true
         }
       }
     },
@@ -157,7 +157,7 @@
         "trendKu": "بەرەو خوارەوە ↘",
         "trendCode": "BEARISH",
         "rsi1d": 40,
-        "rsi4h": 67,
+        "rsi4h": 66,
         "atr1d": 1.45,
         "c4h": {
           "nameKu": "کاندڵی بێلایان",
