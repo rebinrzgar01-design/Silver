@@ -1,7 +1,7 @@
 {
   "date": "2026-12-26",
   "lastSpot": 42.62,
-  "lastChecked": "2026-12-26 15:17 (سلێمانی)",
+  "lastChecked": "2026-12-26 16:06 (سلێمانی)",
   "lastReportDate": "2026-12-25",
   "lastWeeklyReportDate": "2026-12-25",
   "dailySignals": [],
@@ -28,7 +28,7 @@
     }
   ],
   "newsCache": {
-    "fetchedAt": 1798287472041,
+    "fetchedAt": 1798290411054,
     "events": [
       {
         "title": "CB Consumer Confidence",
@@ -65,7 +65,7 @@
     ]
   },
   "marketData": {
-    "updatedAt": "2026-12-26 15:17",
+    "updatedAt": "2026-12-26 16:06",
     "basis": -0.12,
     "newsBlocked": false,
     "daily": {
